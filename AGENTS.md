@@ -1,3 +1,30 @@
+# AGENTS.md — Website Pemira KM ITB 2026/2027
+
+## Konteks proyek
+Semua konteks ada di folder `CONTEXT/`. Baca sebelum mengubah desain:
+- `CONTEXT/GLOSSARY.md`: istilah domain (Posisi, Kandidat, Surat Suara, dst.). Pakai istilah yang sama di kode dan UI.
+- `CONTEXT/0001` sampai `0007-*.md`: keputusan desain (ADR). Jika perubahan bertentangan dengan ADR, tanyakan dulu, jangan menyimpang diam-diam.
+- `CONTEXT/TAP 047 ... .pdf`: aturan resmi Pemilu Raya (sumber aturan hak pilih, metode preferensial, dan perhitungan).
+
+## Teknis
+- Next.js 16 (App Router, folder `src/`), TypeScript, Tailwind 4, Supabase (`@supabase/supabase-js`), deploy ke Vercel.
+- `cacheComponents` dan `partialPrefetching` aktif di `next.config.ts`.
+- Perintah: `npm run dev`, `npm run build`, `npm start`, `npm run lint`. Belum ada tes.
+- Tahap sekarang: website informasi (rilis 18 Jan 2027). E-voting menyusul, code freeze 14 Feb 2027.
+- Nilai rahasia hanya di `.env.local` (di-ignore git). Nama variabel ditulis di `.env.example`.
+
+## Keputusan desain yang wajib diikuti
+- Posisi dan kandidat disimpan sebagai manifest statis di repo, tanpa tabel `kandidat` (ADR 0005). Kotak kosong memakai id `kotak-kosong` dan ditambahkan otomatis.
+- Tabel `suara`: `id` (UUID acak), `posisi_id`, `urutan` (`text[]`). Tabel `pemilih`: `oid`, `jenjang`, `keresidenan`, `has_voted`. Tanpa kolom waktu dan tanpa kolom yang menghubungkan keduanya (ADR 0001 dan 0007).
+- Suara preferensial (instant runoff) dengan kotak kosong (ADR 0006).
+- Jangan percaya input dari klien. Backend memvalidasi posisi dan id opsi terhadap manifest serta hak pilih dari tabel `pemilih`.
+- Jangan mencatat isi atau parameter pengiriman suara di log mana pun.
+
+## Aturan kerja
+- Jawaban, komentar, dan teks UI memakai Bahasa Indonesia.
+- Tulis posisi sebagai "MWA-WM".
+- Jaga struktur tetap minimal, tidak berlebih.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
