@@ -144,3 +144,7 @@ const manifest: Manifest = [
     ],
   },
 ];
+
+export function getManifest(): Manifest {
+    return manifest;
+}
