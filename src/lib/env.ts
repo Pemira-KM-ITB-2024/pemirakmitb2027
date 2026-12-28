@@ -1,19 +1,19 @@
 export interface PublicEnv {
   siteUrl: string | undefined;
   supabaseUrl: string | undefined;
-  supabaseAnonKey: string | undefined;
+  supabasePublishableKey: string | undefined;
 }
 
 export interface ServerEnv {
-  supabaseServiceRoleKey: string | undefined;
+  supabaseSecretKey: string | undefined;
 }
 
 export type PublicEnvKey =
   | "NEXT_PUBLIC_SITE_URL"
   | "NEXT_PUBLIC_SUPABASE_URL"
-  | "NEXT_PUBLIC_SUPABASE_ANON_KEY";
+  | "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY";
 
-export type ServerEnvKey = "SUPABASE_SERVICE_ROLE_KEY";
+export type ServerEnvKey = "SUPABASE_SECRET_KEY";
 
 export type EnvKey = PublicEnvKey | ServerEnvKey;
 
@@ -48,8 +48,8 @@ function readRawPublicEnv(): Record<PublicEnvKey, string | undefined> {
     NEXT_PUBLIC_SUPABASE_URL: normalizeEnvValue(
       process.env.NEXT_PUBLIC_SUPABASE_URL,
     ),
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: normalizeEnvValue(
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: normalizeEnvValue(
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     ),
   };
 }
@@ -62,8 +62,8 @@ function readRawServerEnv(): Record<ServerEnvKey, string | undefined> {
   }
 
   return {
-    SUPABASE_SERVICE_ROLE_KEY: normalizeEnvValue(
-      process.env.SUPABASE_SERVICE_ROLE_KEY,
+    SUPABASE_SECRET_KEY: normalizeEnvValue(
+      process.env.SUPABASE_SECRET_KEY,
     ),
   };
 }
@@ -94,14 +94,14 @@ export function getPublicEnv(): PublicEnv {
   return {
     siteUrl: raw.NEXT_PUBLIC_SITE_URL,
     supabaseUrl: raw.NEXT_PUBLIC_SUPABASE_URL,
-    supabaseAnonKey: raw.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    supabasePublishableKey: raw.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   };
 }
 
 export function getServerEnv(): ServerEnv {
   const raw = readRawServerEnv();
   return {
-    supabaseServiceRoleKey: raw.SUPABASE_SERVICE_ROLE_KEY,
+    supabaseSecretKey: raw.SUPABASE_SECRET_KEY,
   };
 }
 
