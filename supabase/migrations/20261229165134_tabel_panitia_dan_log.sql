@@ -10,6 +10,16 @@ create table audit_log (
   aksi text not null
 );
 
+create function tolak_ubah_audit_log() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  raise exception 'audit_log hanya bisa ditambah';
+end $$;
+
+create trigger audit_log_hanya_tambah
+  before update or delete or truncate on audit_log
+  for each statement execute function tolak_ubah_audit_log();
+
 alter table panitia enable row level security;
 alter table audit_log enable row level security;
 
