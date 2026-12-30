@@ -15,7 +15,7 @@ Semua konteks ada di folder `CONTEXT/`. Baca sebelum mengubah desain:
 
 ## Keputusan desain yang wajib diikuti
 - Posisi dan kandidat disimpan sebagai manifest statis di repo, tanpa tabel `kandidat` (ADR 0005). Kotak kosong memakai id `kotak-kosong` dan ditambahkan otomatis.
-- Tabel `suara`: `id` (UUID acak), `posisi_id`, `urutan` (`text[]`). Tabel `pemilih`: `oid`, `jenjang`, `keresidenan`, `has_voted`. Tanpa kolom waktu dan tanpa kolom yang menghubungkan keduanya (ADR 0001 dan 0007).
+- Tabel `suara`: `id` (UUID acak), `posisi_id`, `urutan` (`text[]`). Tabel `pemilih`: `oid`, `jenjang`, `has_voted`. Tanpa kolom waktu dan tanpa kolom yang menghubungkan keduanya (ADR 0001 dan 0007).
 - Suara preferensial (instant runoff) dengan kotak kosong (ADR 0006).
 - Jangan percaya input dari klien. Backend memvalidasi posisi dan id opsi terhadap manifest serta hak pilih dari tabel `pemilih`.
 - Jangan mencatat isi atau parameter pengiriman suara di log mana pun.
