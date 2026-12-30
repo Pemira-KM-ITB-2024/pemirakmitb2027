@@ -12,13 +12,11 @@ export interface Kandidat {
 }
 
 export type Jenjang = "sarjana" | "pascasarjana";
-export type Keresidenan = "ganesha" | "jatinangor" | "cirebon";
 
 export interface Posisi {
     readonly id: string;
     readonly nama: string;
     readonly jenjang: readonly Jenjang[];
-    readonly keresidenan?: Keresidenan;
     readonly kandidat: readonly Kandidat[];
 }
 
@@ -43,78 +41,6 @@ const manifest: Manifest = [
         id: "k3m-2",
         nomorUrut: 2,
         nama: "Kandidat Contoh 2",
-        gugur: false,
-        dokumen: [],
-      },
-    ],
-  },
-  {
-    id: "keresidenan-ganesha",
-    nama: "Ketua Keresidenan Ganesha",
-    jenjang: ["sarjana"],
-    keresidenan: "ganesha",
-    kandidat: [
-      {
-        id: "ganesha-1",
-        nomorUrut: 1,
-        nama: "Kandidat Contoh 3",
-        gugur: false,
-        dokumen: [
-          { judul: "Dokumen Contoh", url: "https://example.com/ganesha-1.pdf" },
-        ],
-      },
-      {
-        id: "ganesha-2",
-        nomorUrut: 2,
-        nama: "Kandidat Contoh 4",
-        gugur: false,
-        dokumen: [],
-      },
-    ],
-  },
-  {
-    id: "keresidenan-jatinangor",
-    nama: "Ketua Keresidenan Jatinangor",
-    jenjang: ["sarjana"],
-    keresidenan: "jatinangor",
-    kandidat: [
-      {
-        id: "jatinangor-1",
-        nomorUrut: 1,
-        nama: "Kandidat Contoh 5",
-        gugur: false,
-        dokumen: [
-          { judul: "Dokumen Contoh", url: "https://example.com/jatinangor-1.pdf" },
-        ],
-      },
-      {
-        id: "jatinangor-2",
-        nomorUrut: 2,
-        nama: "Kandidat Contoh 6",
-        gugur: false,
-        dokumen: [],
-      },
-    ],
-  },
-  {
-    id: "keresidenan-cirebon",
-    nama: "Ketua Keresidenan Cirebon",
-    jenjang: ["sarjana"],
-    keresidenan: "cirebon",
-    kandidat: [
-      {
-        id: "cirebon-1",
-        nomorUrut: 1,
-        nama: "Kandidat Contoh 7",
-        gugur: false,
-        dokumen: [
-          { judul: "Dokumen Contoh", url: "https://example.com/cirebon-1.pdf" },
-        ],
-      },
-      {
-        id: "cirebon-2",
-        nomorUrut: 2,
-        nama: "Kandidat Contoh 8",
         gugur: false,
         dokumen: [],
       },
