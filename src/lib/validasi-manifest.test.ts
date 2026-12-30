@@ -9,7 +9,7 @@ function buatKandidat(id: string): Kandidat {
 }
 
 function buatPosisi(id: string, kandidat: Kandidat[]): Posisi {
-  return { id, nama: "Posisi Uji", jenjang: ["sarjana"], kandidat };
+  return { id, nama: "Posisi Uji", kandidat };
 }
 
 test("manifest yang benar lolos", () => {

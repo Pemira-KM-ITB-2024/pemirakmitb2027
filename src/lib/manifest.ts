@@ -11,12 +11,9 @@ export interface Kandidat {
     readonly dokumen: readonly Dokumen[];
 }
 
-export type Jenjang = "sarjana" | "pascasarjana";
-
 export interface Posisi {
     readonly id: string;
     readonly nama: string;
-    readonly jenjang: readonly Jenjang[];
     readonly kandidat: readonly Kandidat[];
 }
 
@@ -26,7 +23,6 @@ const manifest: Manifest = [
   {
     id: "k3m",
     nama: "Ketua Kabinet KM ITB",
-    jenjang: ["sarjana"],
     kandidat: [
       {
         id: "k3m-1",
@@ -49,7 +45,6 @@ const manifest: Manifest = [
   {
     id: "mwa-wm",
     nama: "MWA-WM ITB",
-    jenjang: ["sarjana", "pascasarjana"],
     kandidat: [
       {
         id: "mwa-1",
